@@ -39,6 +39,9 @@ class GameState:
     # Stage 3 - key exchange
     encrypted_key: list = field(default_factory=list)  # RSA ciphertext of each key byte
 
+    # Stage 4 - MD5
+    md5_digest: str = ""  # MD5 digest of the original plaintext
+
     @property
     def settings(self):
         return DIFFICULTY[self.difficulty]
@@ -61,4 +64,5 @@ class GameState:
             "encrypted_key": self.encrypted_key,
             "mode": self.mode,
             "iv": self.iv,
+            "md5_digest": self.md5_digest,
         }

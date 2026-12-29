@@ -43,6 +43,7 @@ POINTS = {
     "sbox": 20,            # Stage 2: S-box mini-challenge
     "feistel": 10,         # Stage 2: bonus Feistel-structure question
     "key_recover": 20,     # Stage 3: recovering the DES key with d
+    "avalanche": 10,       # Stage 4: Avalanche Effect challenge
     "wrong": -5,           # penalty for a wrong answer
     "hint": -2,            # cost of using a hint
 }

@@ -76,6 +76,7 @@ def show_sbox_table(box):
 
 def _choose_key():
     ui.story("HQ needs a fresh 64-bit DES session key for this message.")
+    ui.info("Choose between [R] or [K]")
     while True:
         c = input("  [R] Random key   [K] Enter an 8-character key  : ").strip().lower()
         if c in ("r", ""):
