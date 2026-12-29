@@ -12,6 +12,7 @@ import stage1_rsa
 import stage2_des
 import stage3_exchange
 import stage4_md5
+import stage5_verify
 from config import GAME_NAME, AGENCY, DIFFICULTY
 from game_state import GameState
 from ui import color
@@ -43,7 +44,7 @@ def welcome():
 
 
 def summary(state):
-    ui.banner("MISSION REPORT (Stages 1-4)")
+    ui.banner("MISSION REPORT (Stages 1-5)")
     for reason, pts in state.score_log:
         sign = "+" if pts > 0 else ""
         ui.info(f"{reason:<45} {sign}{pts}")
@@ -60,7 +61,7 @@ def main():
     stage2_des.run(state)
     stage3_exchange.run(state)
     stage4_md5.run(state)     
-    # stage5_verify.run(state)   <- teammate
+    stage5_verify.run(state)   
     summary(state)
 
 
